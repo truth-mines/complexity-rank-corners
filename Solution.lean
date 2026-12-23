@@ -136,11 +136,14 @@ instance : CStarRing (Corner hp) where
 
 theorem isometry_val : Isometry (val hp) := AddMonoidHomClass.isometry_of_norm valHom fun _ => rfl
 
-instance : CompleteSpace (Corner hp) := by
-  refine isometry_val.isUniformInducing.completeSpace (IsClosed.isComplete ?_)
+theorem isClosed_range_val : IsClosed (Set.range (val hp)) := by
   have h : Set.range (val hp) = {a | p * a = a} ∩ {a | a * p = a} := Set.ext fun a => mem_iff
   rw [h]
-  exact (isClosed_eq (by fun_prop) continuous_id).inter (isClosed_eq (by fun_prop) continuous_id)
+  exact (isClosed_eq (continuous_const.mul continuous_id) continuous_id).inter
+    (isClosed_eq (continuous_id.mul continuous_const) continuous_id)
+
+instance : CompleteSpace (Corner hp) :=
+  isometry_val.isUniformInducing.completeSpace isClosed_range_val.isComplete
 
 instance : CStarAlgebra (Corner hp) where
 
