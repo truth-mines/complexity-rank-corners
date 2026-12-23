@@ -1,0 +1,258 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: "Complexity Rank and Corners: Affirmative Resolution for Rank One and Full-Corner Counterexample for Rank Two (Jaime–Willett Question 6.7)"
+  description: >-
+    Standalone Lean 4.35.0 formalization over Mathlib settling the sharp `α ≤ 1` versus `α = 2`
+    dichotomy in Question 6.7 of A. Jaime and R. Willett (*Complexity rank for C*-algebras*,
+    Münster J. Math. 16 (2023), 51–94, arXiv:2205.04704), which asks whether having complexity
+    rank at most `α` passes to corners `p A p` of a unital C*-algebra `A`.
+    First (`complexityRankLE_one_corner`), for every unital C*-algebra `A` (with no separability,
+    simplicity, or UCT assumptions) of complexity rank at most `1` and every projection `p ∈ A`,
+    the corner `p A p` has complexity rank at most `1`. The proof works in the asymptotic sequence
+    algebra `Q(A) = ℓ^∞(ℕ, A)/c_0(ℕ, A)`, avoids both Christensen's perturbation theorem and Lin's
+    theorem, and builds explicit spectral cuts of compressed positive contractions on two disjoint
+    ramp windows to lift finite-dimensional unital subalgebras into `p A p`.
+    Second (`exists_full_corner_not_complexityRankLE_two`), there exists a unital C*-algebra `A`
+    of exact complexity rank `2` (explicitly, the uniform Roe algebra `C*_u(ℤ²)`) and a full
+    projection `p ∈ A` (witnessed by `∑ i, a i * p * b i = 1` with four terms, modeled on a
+    discrete Thouless pump) such that the corner `p A p` does not have complexity rank at most `2`.
+    Because a full corner is Morita equivalent to `A`, this shows in particular that complexity
+    rank is not invariant under Morita equivalence.
+    `Challenge.lean` defines `LocallyFD`, `DecomposesOver`, `ComplexityRankLE`,
+    `HasComplexityRank` (matching Definitions 2.1–2.3 of Jaime and Willett), and the unital
+    C*-algebra corner `Corner hp` directly on Mathlib interfaces—all 5 explicitly audited in
+    `comparator.json`—so that both the `α = 1` permanence theorem and the `α = 2` full-corner
+    counterexample are stated against the exact same complexity-rank and corner definitions.
+    Scope boundary: permanence for `α = 0` is elementary and not separately restated; whether
+    complexity rank at most `α` passes to corners for ordinals `α ≥ 3` remains open and out of
+    scope; the exact complexity rank of the counterexample corner `p C*_u(ℤ²) p` beyond `> 2` is
+    not determined; and the external Morita-equivalence characterization of full corners is
+    standard literature context not formalized here.
+    `Solution.lean` matches `Challenge.lean` in Lean 4.35.0 under the MIT license across 48
+    internal modules under `ComplexityRankCornersImpl/` with zero `sorry` outside Challenge.lean,
+    zero `native_decide`, zero `_private` constants in Challenge.lean, and strictly the three
+    standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+  authors:
+    - Toru Tanaka
+  responsible_maintainers:
+    - Toru Tanaka
+  license: MIT
+classification:
+  arxiv:
+    - math.OA
+  msc2020:
+    - "46L05"
+    - "46L35"
+    - "46L80"
+    - "46L85"
+sources:
+  - title: "Complexity rank at most two does not pass to corners (TruthMines/ComplexityRankTwoCorners) and Complexity rank at most one passes to corners (TruthMines/ComplexityRankCorners)"
+    type: other
+    id: "https://github.com/tomato414941/truth-mines/tree/241e07bf8b584fe2a4836c846b867cf4c90537f7/TruthMines/ComplexityRankTwoCorners"
+    location: "GitHub repository tomato414941/truth-mines, commits c65c78de2f402901011e263c3e6f367eef06dad7 (PR #1186, α = 1) and 241e07bf8b584fe2a4836c846b867cf4c90537f7 (PR #1215, α = 2), 2026-12-23"
+    authors:
+      - Toru Tanaka
+    relationship: adapts
+    author_endorsement: participated
+    note: >-
+      Upstream Lean 4.35.0 developments by the same human sponsor and maintainer (Toru Tanaka,
+      ORCID 0009-0000-1892-9641) proving `ComplexityRankLEOne.corner` (PR #1186) and
+      `exists_full_corner_not_complexityRankLE_two` (PR #1215). This standalone submission
+      packages their exact 48-module transitive import closure under MIT licensing and unifies both
+      theorems in `Challenge.lean` under a single audited `ComplexityRankLE` and `Corner`
+      specification (proving `RankLE 1 A ↔ ComplexityRankLEOne A` in `Solution.lean`).
+  - title: "Complexity Rank at Most One Passes to Corners: Resolution of the Rank-One Case of a Question of Jaime and Willett"
+    type: other
+    id: "https://github.com/tomato414941/truth-mines/tree/c7719512e8704a555828ff4893abed97ea007acb/papers/complexity-rank-corners"
+    location: "Companion LaTeX manuscript in tomato414941/truth-mines, commit c7719512e8704a555828ff4893abed97ea007acb (2026-12-22)"
+    authors:
+      - Toru Tanaka
+    relationship: other
+    author_endorsement: participated
+    note: >-
+      Companion mathematical manuscript for the `α = 1` permanence theorem prepared alongside the
+      upstream Lean 4 formalization by the same human sponsor and submitter (Toru Tanaka, ORCID
+      0009-0000-1892-9641). The `α = 2` full-corner counterexample is documented in the upstream
+      module `TruthMines/ComplexityRankTwoCorners/README.md` at commit
+      `241e07bf8b584fe2a4836c846b867cf4c90537f7`.
+  - title: "Complexity rank for C*-algebras"
+    type: paper
+    id: "doi:10.17879/51009606099"
+    location: "Münster Journal of Mathematics 16(1) (2023), 51-94 (arXiv:2205.04704), Definitions 2.1-2.3, Corollary 2.14, and Question 6.7"
+    authors:
+      - Arturo Jaime
+      - Rufus Willett
+    relationship: background
+    note: >-
+      Defines complexity rank (Definitions 2.1-2.3) and poses Question 6.7 asking whether having
+      complexity rank at most `α` passes to corners (noting that this would be interesting to know
+      even for `α = 1`).
+  - title: "Complexity rank for C*-algebras (arXiv preprint)"
+    type: paper
+    id: "arxiv:2205.04704"
+    location: "arXiv:2205.04704v2, Definitions 2.1-2.3 and Question 6.7"
+    authors:
+      - Arturo Jaime
+      - Rufus Willett
+    relationship: background
+    note: "Preprint version of Jaime–Willett (2023) posing Question 6.7."
+  - title: "The Universal Coefficient Theorem for C*-Algebras with Finite Complexity"
+    type: book
+    id: "doi:10.4171/MEMS/8"
+    location: "Memoirs of the European Mathematical Society 8 (2024) (arXiv:2104.10766), Definition 1.1 and Appendix A"
+    authors:
+      - Rufus Willett
+      - Guoliang Yu
+    relationship: background
+    note: >-
+      Introduces decomposability and finite complexity for unital C*-algebras and establishes the
+      upper bound on the complexity rank of uniform Roe algebras such as `C*_u(ℤ²)` in Appendix A.
+  - title: "The UCT for C*-algebras with finite complexity (arXiv preprint)"
+    type: paper
+    id: "arxiv:2104.10766"
+    location: "arXiv:2104.10766v4, Definition 1.1 and Appendix A"
+    authors:
+      - Rufus Willett
+      - Guoliang Yu
+    relationship: background
+    note: "Preprint version of Willett–Yu (2024)."
+  - title: "Complexity rank one implies real rank zero"
+    type: paper
+    id: "arxiv:2608.12089"
+    location: "arXiv:2608.12089v2 (2026)"
+    authors:
+      - Qingnan An
+      - Zhichao Liu
+    relationship: background
+    note: >-
+      Proves that complexity rank at most one implies real rank zero, which independently implies
+      the lower bound `rank(C*_u(ℤ²)) ≥ 2`; our Lean proof establishes `¬ RankLE 1 C*_u(ℤ²)`
+      directly via an unstabilized two-ideal homotopy obstruction that also extends to `α = 2`.
+  - title: "Covering dimension and quasidiagonality"
+    type: paper
+    id: "doi:10.1142/S0129167X04002119"
+    location: "International Journal of Mathematics 15(1) (2004), 63-85"
+    authors:
+      - Eberhard Kirchberg
+      - Wilhelm Winter
+    relationship: background
+    note: >-
+      Related background on finite-dimensional approximation and order-zero / decomposition
+      methods in C*-algebra dimension theory.
+related_formalizations:
+  - id: "https://github.com/tomato414941/truth-mines/tree/241e07bf8b584fe2a4836c846b867cf4c90537f7/TruthMines/ComplexityRankTwoCorners"
+    relationship: adapts
+    note: >-
+      Upstream Lean 4.35.0 repository `tomato414941/truth-mines` (commits
+      `c65c78de2f402901011e263c3e6f367eef06dad7` and `241e07bf8b584fe2a4836c846b867cf4c90537f7`),
+      carrying forward the exact 48-module transitive import closure of
+      `TruthMines.ComplexityRankCorners.Main` and `TruthMines.ComplexityRankTwoCorners.Main` into
+      the standalone `ComplexityRankCornersImpl` library under MIT licensing and unifying both
+      theorems under one audited `Challenge.lean` specification.
+  - id: "https://github.com/truth-mines/complexity-rank-values/tree/e81b361f01fa397e50b4a366ef922ed1999db45d"
+    relationship: builds-on
+    note: >-
+      Sibling standalone formalization of Jaime–Willett Question 6.4 (every natural number is a
+      complexity rank) sharing the underlying 27-module `ComplexityRankValues` definitions and
+      uniform Roe algebra infrastructure from the same upstream commit
+      `241e07bf8b584fe2a4836c846b867cf4c90537f7`.
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of `LocallyFD`, `DecomposesOver`,
+    `ComplexityRankLE`, `HasComplexityRank`, `Corner`, `complexityRankLE_one_corner`, and
+    `exists_full_corner_not_complexityRankLE_two` in `Challenge.lean`, with zero `sorry` outside
+    Challenge.lean, zero `native_decide`, zero `_private` constants in Challenge.lean, and
+    strictly the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Out of
+    scope: ordinals `α ≥ 3` in Jaime–Willett Question 6.7, exact rank of `p C*_u(ℤ²) p` beyond
+    `> 2`, and formalization of the external equivalence between full corners and Morita
+    equivalence.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI agent workflows under human sponsorship and supervision by Toru Tanaka materially
+        contributed across all stages: (1) mathematical proof development, Lean 4 formalization,
+        and companion manuscript drafting using OpenAI Codex, Anthropic Claude, and Google Gemini
+        (as recorded in tomato414941/truth-mines commits c65c78de2f402901011e263c3e6f367eef06dad7,
+        c7719512e8704a555828ff4893abed97ea007acb, and 241e07bf8b584fe2a4836c846b867cf4c90537f7);
+        and (2) Antigravity agent sessions on 2026-12-23 carrying out standalone MIT packaging,
+        namespace isolation of the 48-module transitive closure, unified `Challenge.lean`
+        specification and `RankLE 1 ↔ ComplexityRankLEOne` bridge in `Solution.lean`, live
+        citation and Palomar Registry checks, deterministic hygiene auditing, and mechanical
+        preflight verification.
+  notes: >-
+    Lean's kernel (Lean 4.35.0) and Palomar Comparator mechanically verify only the formal Lean
+    proof, checking that all 5 audited definitions and both headline theorems in Solution.lean
+    match Challenge.lean using only the permitted standard axioms (`propext`, `Classical.choice`,
+    `Quot.sound`). Literature searches and prior-art checks are not verified by Lean's kernel.
+fidelity:
+  divergences: >-
+    Four modeling and scope details deserve explicit disclosure:
+    (1) Subalgebra embeddings in `DecomposesOver`: following Definitions 2.1–2.3 of Jaime and
+    Willett (2023), unital C*-subalgebras `C, D, E ⊆ A` (each unital with its own unit, not
+    required to share `1_A`) are modeled as unital C*-algebras equipped with injective
+    `NonUnitalStarAlgHom` maps into `A`. In `Solution.lean` we also prove the equivalence
+    `RankLE 1 A ↔ ComplexityRankLEOne A` with the concrete closed-unital-subalgebra formulation
+    used internally in `ComplexityRankCorners`, so both headline theorems share the exact same
+    audited `ComplexityRankLE` definition.
+    (2) Corner model: `Corner hp` wraps Mathlib's `hp.isIdempotentElem.Corner` (`p A p` with
+    unit `p`, subspace norm, and inherited star/algebra operations) and carries a canonical
+    `CStarAlgebra (Corner hp)` instance defined in `Challenge.lean`. Fullness of `p` is stated
+    algebraically as `∃ (n : ℕ) (a b : Fin n → A), ∑ i, a i * p * b i = 1`; the standard
+    consequence that a full corner is Morita equivalent to `A` is external literature context not
+    formalized here.
+    (3) Universe levels and ordinals: `complexityRankLE_one_corner` is universe-polymorphic over
+    `A : Type u` (`ComplexityRankLE 1` uses `1 : Ordinal.{0}`);
+    `exists_full_corner_not_complexityRankLE_two` constructs its explicit witness `A = C*_u(ℤ²)`
+    at `Type 0` (`2 : Ordinal.{0}`).
+    (4) Scope and prior-art boundary: ordinals `α ≥ 3` in Question 6.7 and the exact rank of the
+    counterexample corner `p C*_u(ℤ²) p` (beyond not being `≤ 2`) remain open and out of scope.
+    Live queries against the Palomar Registry on 2026-12-23 found zero existing entries on
+    Jaime–Willett Question 6.7 or corners of complexity-rank algebras; exhaustive verification of
+    global priority across all published or unpublished literature is not claimed.
+review:
+  status: unreviewed
+  notes: >-
+    No independent human mathematical peer review has been performed. Toru Tanaka serves as human
+    sponsor and responsible maintainer without claiming human verification of the mathematical
+    proof. Only mechanical Lean 4.35.0 kernel compilation, axiom auditing, zero-_private Challenge
+    checking, and Palomar Comparator verification have been completed on the formal proof.
+alignment:
+  namespace: ComplexityRankCorners
+  statements:
+    - source: "Jaime–Willett (2023), Definition 2.1–2.2 base class: locally finite-dimensional unital C*-algebras"
+      lean: "ComplexityRankCorners.LocallyFD"
+      module: Challenge
+      status: definition
+    - source: "Jaime–Willett (2023), Definition 2.1: decomposition of a unital C*-algebra over a class"
+      lean: "ComplexityRankCorners.DecomposesOver"
+      module: Challenge
+      status: definition
+    - source: "Jaime–Willett (2023), Definition 2.2: transfinite complexity rank hierarchy D_α"
+      lean: "ComplexityRankCorners.ComplexityRankLE"
+      module: Challenge
+      status: definition
+    - source: "Jaime–Willett (2023), Definition 2.3: exact ordinal complexity rank of a unital C*-algebra"
+      lean: "ComplexityRankCorners.HasComplexityRank"
+      module: Challenge
+      status: definition
+    - source: "Corner C*-algebra p A p at a projection p ∈ A with unit p"
+      lean: "ComplexityRankCorners.Corner"
+      module: Challenge
+      status: definition
+    - source: "Jaime–Willett Question 6.7 (α = 1, affirmative): complexity rank at most one passes to every corner p A p"
+      lean: "ComplexityRankCorners.complexityRankLE_one_corner"
+      module: Challenge
+      status: proved
+    - source: "Jaime–Willett Question 6.7 (α = 2, negative): a unital C*-algebra of complexity rank 2 has a full corner not of complexity rank at most 2"
+      lean: "ComplexityRankCorners.exists_full_corner_not_complexityRankLE_two"
+      module: Challenge
+      status: proved
+acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, and Palomar Comparator)."

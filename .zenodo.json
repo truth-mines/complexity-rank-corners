@@ -1,0 +1,23 @@
+{
+  "title": "Complexity Rank and Corners: Affirmative Resolution for Rank One and Full-Corner Counterexample for Rank Two (Jaime–Willett Question 6.7)",
+  "upload_type": "software",
+  "description": "Standalone Lean 4.35.0 formalization over Mathlib settling the sharp alpha <= 1 vs. alpha = 2 dichotomy in Question 6.7 of Jaime and Willett (2023) on whether complexity rank of unital C*-algebras passes to corners: (1) if a unital C*-algebra A has complexity rank at most 1, then every corner pAp has complexity rank at most 1; (2) there exists a unital C*-algebra A of complexity rank 2 (the uniform Roe algebra C*_u(Z^2)) and a full projection p in A whose corner pAp does not have complexity rank at most 2, showing in particular that complexity rank is not invariant under Morita equivalence.",
+  "creators": [
+    {
+      "name": "Tanaka, Toru",
+      "orcid": "0009-0000-1892-9641"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "C*-algebra",
+    "complexity rank",
+    "corners",
+    "Morita equivalence",
+    "uniform Roe algebra",
+    "Jaime-Willett",
+    "formal verification"
+  ]
+}

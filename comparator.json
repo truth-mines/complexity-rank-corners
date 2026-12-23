@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ComplexityRankCorners.complexityRankLE_one_corner",
+    "ComplexityRankCorners.exists_full_corner_not_complexityRankLE_two"
+  ],
+  "definition_names": [
+    "ComplexityRankCorners.LocallyFD",
+    "ComplexityRankCorners.DecomposesOver",
+    "ComplexityRankCorners.ComplexityRankLE",
+    "ComplexityRankCorners.HasComplexityRank",
+    "ComplexityRankCorners.Corner"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
